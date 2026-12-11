@@ -494,9 +494,217 @@ font-size: clamp(0.9rem, 2vw, 1.05rem);
 }
 
 
-</style>
+    /* ==============================
+   PREMIUM PRELOADER
+============================== */
 
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    background: var(--bg);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* CONTENT */
+
+.loader-content {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+/* NAME */
+
+.loader-logo {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: 2px;
+    color: var(--heading);
+
+    margin-bottom: 18px;
+
+    animation: loaderReveal 0.9s ease both;
+}
+
+.loader-logo span {
+    color: var(--highlight);
+}
+
+/* PROFESSION */
+
+.loader-text h2 {
+    font-size: clamp( 0.65rem, 1.8vw, 0.72rem);
+    font-weight: 500;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--subheading);
+    margin: 0;
+}
+
+/* PROGRESS BAR */
+
+.loader-progress {
+    width: 100%;
+    height: 2px;
+
+    background: var(--border);
+
+    margin-top: 42px;
+    overflow: hidden;
+}
+
+.loader-progress-bar {
+    width: 100%;
+    height: 100%;
+
+    background: var(--highlight);
+    box-shadow: 0 0 12px var(--highlight);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    animation: loading 1.9s ease forwards;
+}
+
+@keyframes loading {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* BOTTOM INFORMATION */
+
+.loader-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 14px;
+
+    font-size: 0.58rem;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+    color: var(--para);
+}
+
+.loader-percent {
+    color: var(--highlight);
+}
+
+/* ENTRY ANIMATION */
+
+@keyframes loaderReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .loader-content {
+        max-width: 340px;
+    }
+
+    .loader-logo {
+        letter-spacing: 1px;
+    }
+
+    .loader-text h2 {
+  
+        letter-spacing: 2px;
+    }
+
+    .loader-progress {
+        margin-top: 32px;
+    }
+
+    .loader-bottom {
+        font-size: 0.52rem;
+        letter-spacing: 1px;
+    }
+
+}
+</style>
 <body>
+    
+<div class="preloader" id="preloader">
+
+    <div class="loader-content">
+
+        <div class="loader-logo">
+            HUSSAIN <BR>
+                ASHRAF<span>.</span>
+        </div>
+
+        <div class="loader-text">
+            <h2>Full Stack Web Developer </h2>
+       
+        </div>
+
+        <div class="loader-progress">
+            <div class="loader-progress-bar"></div>
+        </div>
+
+        <div class="loader-bottom">
+            <span>INITIALIZING EXPERIENCE</span>
+            <span class="loader-percent">100%</span>
+        </div>
+
+    </div>
+
+
+
+
+</div>
+<script >
+     /* PRELOADER */
+/* PRELOADER */
+document.addEventListener("DOMContentLoaded", () => {
+
+    const preloader = document.getElementById("preloader");
+
+    if (!preloader) return;
+
+    setTimeout(() => {
+        preloader.classList.add("hide");
+    }, 2000);
+
+});
+</script>
+
+    
     <div class="cursor-spotlight"></div>
     <!---left column-->
     <div class="main-container">
